@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c5n6m73eaw0kq"]
+
+[ext_resource type="Script" uid="uid://qhkaqevmf2ad" path="res://menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://bup4td6v6mw4v" path="res://two-hello-kitty-in-pink-background-0q8rm2bmac1nldwc.jpg" id="2_4hy44"]
+[ext_resource type="FontFile" uid="uid://gqat5l20kntv" path="res://fonte/Diary Story.otf" id="3_ytr4m"]
+
+[node name="Menu" type="Control" unique_id=76641884]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mae5d")
+
+[node name="Fundo" type="Panel" parent="." unique_id=1437949323]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 656.0
+
+[node name="TwoHelloKittyInPinkBackground0q8Rm2Bmac1Nldwc" type="Sprite2D" parent="Fundo" unique_id=1604857006]
+position = Vector2(574.49994, 329)
+scale = Vector2(0.60781246, 0.6158192)
+texture = ExtResource("2_4hy44")
+
+[node name="Título" type="Label" parent="." unique_id=1983875170]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.035
+offset_left = 395.0
+offset_top = 159.0
+offset_right = 684.68
+offset_bottom = 289.32
+theme_override_fonts/font = ExtResource("3_ytr4m")
+theme_override_font_sizes/font_size = 138
+text = "Parallax
+"
+
+[node name="Botões" type="VBoxContainer" parent="." unique_id=1973711034]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_left = -9.0
+offset_top = 40.0
+offset_right = -0.3199997
+offset_bottom = -0.1760025
+
+[node name="Jogar" type="Button" parent="." unique_id=762852583]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 527.0
+offset_right = 454.0
+offset_bottom = 598.0
+theme_override_fonts/font = ExtResource("3_ytr4m")
+theme_override_font_sizes/font_size = 53
+text = "Jogar"
+
+[node name="Sair" type="Button" parent="." unique_id=764372886]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 527.0
+offset_right = 983.0
+offset_bottom = 600.0
+theme_override_fonts/font = ExtResource("3_ytr4m")
+theme_override_font_sizes/font_size = 54
+text = "Sair"
+
+[connection signal="pressed" from="Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="Sair" to="." method="_on_sair_pressed"]

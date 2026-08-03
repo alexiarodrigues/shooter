@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://bgomb0cdap0s7"]
+
+[ext_resource type="Script" uid="uid://d3o5e4aj6r775" path="res://player.gd" id="1_evvns"]
+[ext_resource type="Texture2D" uid="uid://csyb1kv1fr4g4" path="res://playership/sprite_player_spaceship_up_down.png" id="2_yq54j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ap6j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(0, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn35j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(350, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c340"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(700, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1050, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1400, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8pok"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1750, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtw28"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(2100, 0, 350, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otvge"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ap6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qn35j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c340")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45nkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysdx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8pok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtw28")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_knf7t"]
+size = Vector2(322, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1a0p7"]
+size = Vector2(31, 675)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xpo3"]
+size = Vector2(25, 708)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vryon"]
+size = Vector2(1200, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ch38h"]
+size = Vector2(1201, 38)
+
+[node name="Jogo" type="Node2D" unique_id=366717963]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2063640380]
+script = ExtResource("1_evvns")
+
+[node name="ImagemPlayer" type="AnimatedSprite2D" parent="Player" unique_id=2048097180]
+position = Vector2(243, 231)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_otvge")
+
+[node name="CorpoPlayer" type="CollisionShape2D" parent="Player" unique_id=1627740328]
+position = Vector2(234, 234)
+shape = SubResource("RectangleShape2D_knf7t")
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=762773126]
+position = Vector2(0, 91)
+
+[node name="Esq" type="CollisionShape2D" parent="Paredes" unique_id=1099534882]
+position = Vector2(-5.5, 236.5)
+shape = SubResource("RectangleShape2D_1a0p7")
+
+[node name="Dir" type="CollisionShape2D" parent="Paredes" unique_id=556862962]
+position = Vector2(1163.5, 260)
+shape = SubResource("RectangleShape2D_3xpo3")
+
+[node name="Teto" type="CollisionShape2D" parent="Paredes" unique_id=1731727782]
+position = Vector2(590, -91)
+shape = SubResource("RectangleShape2D_vryon")
+
+[node name="Chão" type="CollisionShape2D" parent="Paredes" unique_id=1214019586]
+position = Vector2(590, 565)
+shape = SubResource("RectangleShape2D_ch38h")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1718203277]
+
+[node name="FundoCeu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1980389075]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoCeu" unique_id=661989987]
+
+[node name="FundoMontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1555344317]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoMontanha" unique_id=665231300]
+
+[node name="FrenteNuvens" type="ParallaxLayer" parent="ParallaxBackground" unique_id=130611909]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FrenteNuvens" unique_id=223356015]
