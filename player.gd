@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 
+var vidas = 5
 const SPEED = 300.0
 func _physics_process(delta: float) -> void:
 	velocity.x = 0

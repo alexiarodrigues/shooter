@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d3o5e4aj6r775" path="res://player.gd" id="1_evvns"]
 [ext_resource type="Texture2D" uid="uid://csyb1kv1fr4g4" path="res://playership/sprite_player_spaceship_up_down.png" id="2_yq54j"]
+[ext_resource type="Script" uid="uid://cpbk3cndji3i4" path="res://parallax_background.gd" id="3_45nkh"]
+[ext_resource type="Texture2D" uid="uid://b12agndveri4t" path="res://parallax/skies/Sky_back_mountain.png" id="4_8c340"]
+[ext_resource type="Texture2D" uid="uid://b6cseienyweyg" path="res://parallax/skies/sky_cloud_floor_2.png" id="5_45nkh"]
+[ext_resource type="Texture2D" uid="uid://bcsu8xq8ari7v" path="res://parallax/skies/sky_front_mountain.png" id="5_ysdx3"]
+[ext_resource type="Script" uid="uid://c3toubl7bej1j" path="res://gerador_inimigos.gd" id="7_45nkh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ap6j"]
 atlas = ExtResource("2_yq54j")
@@ -60,8 +65,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_knf7t"]
-size = Vector2(322, 126)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mae5d"]
+radius = 32.000015
+height = 152.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1a0p7"]
 size = Vector2(31, 675)
@@ -75,6 +81,9 @@ size = Vector2(1200, 27)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ch38h"]
 size = Vector2(1201, 38)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8c340"]
+load_path = "res://.godot/imported/Sky_sky.png-0687e79d1a90c00e19bdf4bd65771632.ctex"
+
 [node name="Jogo" type="Node2D" unique_id=366717963]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2063640380]
@@ -84,10 +93,12 @@ script = ExtResource("1_evvns")
 position = Vector2(243, 231)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_otvge")
+autoplay = "default"
 
 [node name="CorpoPlayer" type="CollisionShape2D" parent="Player" unique_id=1627740328]
 position = Vector2(234, 234)
-shape = SubResource("RectangleShape2D_knf7t")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mae5d")
 
 [node name="Paredes" type="StaticBody2D" parent="." unique_id=762773126]
 position = Vector2(0, 91)
@@ -109,15 +120,49 @@ position = Vector2(590, 565)
 shape = SubResource("RectangleShape2D_ch38h")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1718203277]
+script = ExtResource("3_45nkh")
 
 [node name="FundoCeu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1980389075]
+motion_scale = Vector2(0.05, 0.05)
+motion_mirroring = Vector2(1152, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoCeu" unique_id=661989987]
+position = Vector2(595, 524)
+scale = Vector2(0.62631583, 1.056)
+texture = SubResource("CompressedTexture2D_8c340")
 
 [node name="FundoMontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1555344317]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(1152, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoMontanha" unique_id=665231300]
+position = Vector2(592.4551, 290.99997)
+scale = Vector2(0.62583685, 0.688)
+texture = ExtResource("4_8c340")
+
+[node name="FrenteMontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=789598751]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FrenteMontanha" unique_id=391688483]
+position = Vector2(613, 338.24997)
+scale = Vector2(0.6205264, 0.6855001)
+texture = ExtResource("5_ysdx3")
 
 [node name="FrenteNuvens" type="ParallaxLayer" parent="ParallaxBackground" unique_id=130611909]
+motion_scale = Vector2(3, 3)
+motion_mirroring = Vector2(1152, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FrenteNuvens" unique_id=223356015]
+position = Vector2(589.00006, 337.375)
+scale = Vector2(0.62000006, 0.68125004)
+texture = ExtResource("5_45nkh")
+
+[node name="GeradorInimigos" type="Node2D" parent="." unique_id=1083086091]
+script = ExtResource("7_45nkh")
+
+[node name="Timer" type="Timer" parent="GeradorInimigos" unique_id=1436094365]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="GeradorInimigos/Timer" to="GeradorInimigos" method="_on_timer_timeout"]

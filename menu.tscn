@@ -1,8 +1,29 @@
 [gd_scene format=3 uid="uid://c5n6m73eaw0kq"]
 
 [ext_resource type="Script" uid="uid://qhkaqevmf2ad" path="res://menu.gd" id="1_mae5d"]
-[ext_resource type="Texture2D" uid="uid://bup4td6v6mw4v" path="res://two-hello-kitty-in-pink-background-0q8rm2bmac1nldwc.jpg" id="2_4hy44"]
+[ext_resource type="Texture2D" uid="uid://bjl7aj821qj0k" path="res://parallax/skies/Sky_sky.png" id="2_mae5d"]
 [ext_resource type="FontFile" uid="uid://gqat5l20kntv" path="res://fonte/Diary Story.otf" id="3_ytr4m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rauwr"]
+texture = ExtResource("2_mae5d")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jb0s"]
+bg_color = Color(0.11764706, 0.29411766, 0.5647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yuem"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytr4m"]
+bg_color = Color(0.101960786, 0.31764707, 0.5529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cgfgk"]
+bg_color = Color(0.11885282, 0.29387602, 0.56379235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gk8r"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hy44"]
+bg_color = Color(0.11764706, 0.29411766, 0.5647059, 1)
 
 [node name="Menu" type="Control" unique_id=76641884]
 layout_mode = 3
@@ -16,12 +37,8 @@ script = ExtResource("1_mae5d")
 [node name="Fundo" type="Panel" parent="." unique_id=1437949323]
 layout_mode = 0
 offset_right = 1158.0
-offset_bottom = 656.0
-
-[node name="TwoHelloKittyInPinkBackground0q8Rm2Bmac1Nldwc" type="Sprite2D" parent="Fundo" unique_id=1604857006]
-position = Vector2(574.49994, 329)
-scale = Vector2(0.60781246, 0.6158192)
-texture = ExtResource("2_4hy44")
+offset_bottom = 1009.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rauwr")
 
 [node name="Título" type="Label" parent="." unique_id=1983875170]
 layout_mode = 1
@@ -49,22 +66,28 @@ offset_bottom = -0.1760025
 
 [node name="Jogar" type="Button" parent="." unique_id=762852583]
 layout_mode = 0
-offset_left = 172.0
-offset_top = 527.0
-offset_right = 454.0
-offset_bottom = 598.0
+offset_left = 279.0
+offset_top = 384.0
+offset_right = 881.0
+offset_bottom = 455.0
 theme_override_fonts/font = ExtResource("3_ytr4m")
 theme_override_font_sizes/font_size = 53
+theme_override_styles/normal = SubResource("StyleBoxFlat_3jb0s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0yuem")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ytr4m")
 text = "Jogar"
 
 [node name="Sair" type="Button" parent="." unique_id=764372886]
 layout_mode = 0
-offset_left = 700.0
-offset_top = 527.0
-offset_right = 983.0
-offset_bottom = 600.0
+offset_left = 277.0
+offset_top = 490.0
+offset_right = 888.0
+offset_bottom = 563.0
 theme_override_fonts/font = ExtResource("3_ytr4m")
 theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxFlat_cgfgk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8gk8r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4hy44")
 text = "Sair"
 
 [connection signal="pressed" from="Jogar" to="." method="_on_jogar_pressed"]
