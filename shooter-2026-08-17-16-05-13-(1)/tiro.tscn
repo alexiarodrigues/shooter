@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bsqwypukxb8kd"]
+
+[ext_resource type="Script" uid="uid://cca8bvqku7fht" path="res://tiro.gd" id="1_gp2hl"]
+[ext_resource type="Texture2D" uid="uid://nxkfeke3jtk4" path="res://playership/shooting laser-sheet.png" id="1_rivwi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gp2hl"]
+radius = 17.999998
+height = 172.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wib4g"]
+atlas = ExtResource("1_rivwi")
+region = Rect2(0, 0, 211, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4dry"]
+atlas = ExtResource("1_rivwi")
+region = Rect2(211, 0, 211, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_biowf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wib4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4dry")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tiro" type="Area2D" unique_id=1390102315]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gp2hl")
+
+[node name="CorpoTiro" type="CollisionShape2D" parent="." unique_id=1799358148]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_gp2hl")
+
+[node name="ImagemTiro" type="AnimatedSprite2D" parent="." unique_id=46971389]
+position = Vector2(-2, 1.9999998)
+scale = Vector2(0.8305687, 0.67391306)
+sprite_frames = SubResource("SpriteFrames_biowf")
+frame_progress = 0.47769418
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

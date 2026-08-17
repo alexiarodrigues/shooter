@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://bgomb0cdap0s7"]
+
+[ext_resource type="Script" uid="uid://d3o5e4aj6r775" path="res://player.gd" id="1_evvns"]
+[ext_resource type="Script" uid="uid://dhrlj1bgao67g" path="res://jogo.gd" id="1_t8pok"]
+[ext_resource type="Texture2D" uid="uid://csyb1kv1fr4g4" path="res://playership/sprite_player_spaceship_up_down.png" id="2_yq54j"]
+[ext_resource type="Script" uid="uid://cpbk3cndji3i4" path="res://parallax_background.gd" id="3_45nkh"]
+[ext_resource type="Texture2D" uid="uid://b12agndveri4t" path="res://parallax/skies/Sky_back_mountain.png" id="4_8c340"]
+[ext_resource type="Texture2D" uid="uid://b6cseienyweyg" path="res://parallax/skies/sky_cloud_floor_2.png" id="5_45nkh"]
+[ext_resource type="Texture2D" uid="uid://bcsu8xq8ari7v" path="res://parallax/skies/sky_front_mountain.png" id="5_ysdx3"]
+[ext_resource type="Script" uid="uid://c3toubl7bej1j" path="res://gerador_inimigos.gd" id="7_45nkh"]
+[ext_resource type="FontFile" uid="uid://gqat5l20kntv" path="res://fonte/Diary Story.otf" id="9_mtw28"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ap6j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(0, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn35j"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(350, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c340"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(700, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1050, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1400, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8pok"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(1750, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtw28"]
+atlas = ExtResource("2_yq54j")
+region = Rect2(2100, 0, 350, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otvge"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ap6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qn35j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c340")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45nkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysdx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8pok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtw28")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mae5d"]
+radius = 32.000015
+height = 152.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1a0p7"]
+size = Vector2(31, 675)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xpo3"]
+size = Vector2(25, 708)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vryon"]
+size = Vector2(1200, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ch38h"]
+size = Vector2(1201, 38)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8c340"]
+load_path = "res://.godot/imported/Sky_sky.png-0687e79d1a90c00e19bdf4bd65771632.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1a0p7"]
+bg_color = Color(0.58782405, 0.7024443, 0.94279486, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ch38h"]
+bg_color = Color(0.31777412, 0.6331681, 0.8496227, 1)
+
+[node name="Jogo" type="Node2D" unique_id=366717963 node_paths=PackedStringArray("vidas_node", "pontos_node", "player")]
+script = ExtResource("1_t8pok")
+vidas_node = NodePath("HUD/PanelContainer/HBoxContainer/Vidas")
+pontos_node = NodePath("HUD/PanelContainer/HBoxContainer/Pontos")
+player = NodePath("Player")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2063640380]
+position = Vector2(153, 335)
+script = ExtResource("1_evvns")
+
+[node name="ImagemPlayer" type="AnimatedSprite2D" parent="Player" unique_id=2048097180]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_otvge")
+autoplay = "default"
+
+[node name="CorpoPlayer" type="CollisionShape2D" parent="Player" unique_id=1627740328]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mae5d")
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=762773126]
+position = Vector2(0, 91)
+
+[node name="Esq" type="CollisionShape2D" parent="Paredes" unique_id=1099534882]
+position = Vector2(-5.5, 236.5)
+shape = SubResource("RectangleShape2D_1a0p7")
+
+[node name="Dir" type="CollisionShape2D" parent="Paredes" unique_id=556862962]
+position = Vector2(1163.5, 260)
+shape = SubResource("RectangleShape2D_3xpo3")
+
+[node name="Teto" type="CollisionShape2D" parent="Paredes" unique_id=1731727782]
+position = Vector2(590, -91)
+shape = SubResource("RectangleShape2D_vryon")
+
+[node name="Chão" type="CollisionShape2D" parent="Paredes" unique_id=1214019586]
+position = Vector2(590, 565)
+shape = SubResource("RectangleShape2D_ch38h")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1718203277]
+script = ExtResource("3_45nkh")
+
+[node name="FundoCeu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1980389075]
+motion_scale = Vector2(0.05, 0.05)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoCeu" unique_id=661989987]
+position = Vector2(603, 525)
+scale = Vector2(0.62631583, 1.056)
+texture = SubResource("CompressedTexture2D_8c340")
+
+[node name="FundoMontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1555344317]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FundoMontanha" unique_id=665231300]
+position = Vector2(620, 296)
+scale = Vector2(0.62583685, 0.688)
+texture = ExtResource("4_8c340")
+
+[node name="FrenteMontanha" type="ParallaxLayer" parent="ParallaxBackground" unique_id=789598751]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FrenteMontanha" unique_id=391688483]
+position = Vector2(613, 338.24997)
+scale = Vector2(0.6205264, 0.6855001)
+texture = ExtResource("5_ysdx3")
+
+[node name="FrenteNuvens" type="ParallaxLayer" parent="ParallaxBackground" unique_id=130611909]
+motion_scale = Vector2(3, 3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FrenteNuvens" unique_id=223356015]
+position = Vector2(589.00006, 337.375)
+scale = Vector2(0.62000006, 0.68125004)
+texture = ExtResource("5_45nkh")
+
+[node name="GeradorInimigos" type="Node2D" parent="." unique_id=1083086091]
+script = ExtResource("7_45nkh")
+
+[node name="Timer" type="Timer" parent="GeradorInimigos" unique_id=1436094365]
+wait_time = 2.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=566714628]
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD" unique_id=1932372539]
+offset_left = 29.0
+offset_top = 41.0
+offset_right = 270.0
+offset_bottom = 83.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1a0p7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/PanelContainer" unique_id=239728576]
+layout_mode = 2
+
+[node name="Vidas" type="Label" parent="HUD/PanelContainer/HBoxContainer" unique_id=1687510875]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.10980392, 0.23529412, 0.61960787, 1)
+theme_override_fonts/font = ExtResource("9_mtw28")
+theme_override_font_sizes/font_size = 37
+text = "Vidas : 5"
+
+[node name="Pontos" type="Label" parent="HUD/PanelContainer/HBoxContainer" unique_id=812912485]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0009699309, 0.15853253, 0.62248755, 1)
+theme_override_fonts/font = ExtResource("9_mtw28")
+theme_override_font_sizes/font_size = 37
+text = "  Pontos : 0"
+
+[node name="Fim" type="CanvasLayer" parent="." unique_id=817031650]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="Fim" unique_id=294557850]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = -56.5
+offset_right = 267.0
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ch38h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Fim/PanelContainer" unique_id=1169953993]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="Fim/PanelContainer/HBoxContainer" unique_id=1535179669]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_mtw28")
+theme_override_font_sizes/font_size = 50
+text = "Fim de jogo,pressione espaço para
+            voltar ao menu!"
+
+[connection signal="timeout" from="GeradorInimigos/Timer" to="GeradorInimigos" method="_on_timer_timeout"]
